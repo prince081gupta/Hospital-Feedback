@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Patient Feedback | SDG 3 Care Voice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=zodiak@400,700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+      --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+      --space-12: 3rem; --space-16: 4rem; --space-20: 5rem;
+      --color-bg: #f7f6f2;
+      --color-surface: #fbfbf9;
+      --color-surface-2: #f1efe9;
+      --color-border: #d4d1ca;
+      --color-divider: #dcd9d5;
+      --color-text: #28251d;
+      --color-text-muted: #6d6b66;
+      --color-text-faint: #9b9891;
+      --color-text-inverse: #f9f8f4;
+      --color-primary: #01696f;
+      --color-primary-hover: #0c4e54;
+      --color-primary-soft: #dce9e8;
+      --color-success: #437a22;
+      --color-warning: #964219;
+      --radius-sm: 0.375rem; --radius-md: 0.75rem; --radius-lg: 1rem; --radius-xl: 1.5rem; --radius-full: 9999px;
+      --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+      --shadow-md: 0 10px 30px rgb(0 0 0 / 0.08);
+      --font-body: 'Satoshi', 'Inter', sans-serif;
+      --font-display: 'Zodiak', Georgia, serif;
+      --content-wide: 1180px;
+      --content-default: 980px;
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614;
+      --color-surface: #1d1b19;
+      --color-surface-2: #262320;
+      --color-border: #393632;
+      --color-divider: #302d29;
+      --color-text: #e6e1d8;
+      --color-text-muted: #b1aba1;
+      --color-text-faint: #847e75;
+      --color-text-inverse: #141311;
+      --color-primary: #4f98a3;
+      --color-primary-hover: #78b5be;
+      --color-primary-soft: #243536;
+      --color-success: #84bf67;
+      --color-warning: #d09565;
+      --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.22);
+      --shadow-md: 0 12px 32px rgb(0 0 0 / 0.3);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      color: var(--color-text);
+      background:
+        radial-gradient(circle at top right, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 28%),
+        var(--color-bg);
+    }
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    .skip-link {
+      position: absolute; left: -999px; top: var(--space-3);
+      background: var(--color-primary); color: var(--color-text-inverse);
+      padding: var(--space-3) var(--space-4); border-radius: var(--radius-full); z-index: 100;
+    }
+    .skip-link:focus { left: var(--space-4); }
+    .container { width: min(calc(100% - 2rem), var(--content-wide)); margin-inline: auto; }
+    .narrow { width: min(calc(100% - 2rem), var(--content-default)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+    }
+    .header-row {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+      padding: var(--space-4) 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: var(--space-3); font-weight: 700; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 55%, white));
+      color: white; box-shadow: var(--shadow-sm);
+    }
+    .brand span small { display: block; color: var(--color-text-muted); font-size: var(--text-xs); font-weight: 500; }
+    nav ul { list-style: none; display: flex; gap: var(--space-4); flex-wrap: wrap; }
+    nav a { color: var(--color-text-muted); font-size: var(--text-sm); }
+    nav a:hover, nav a:focus-visible { color: var(--color-text); }
+    .header-actions { display: flex; align-items: center; gap: var(--space-3); }
+    .theme-toggle, .cta-btn, .ghost-btn {
+      min-height: 44px; border-radius: var(--radius-full); border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+      transition: all var(--transition);
+    }
+    .theme-toggle {
+      width: 44px; display: grid; place-items: center; background: var(--color-surface);
+    }
+    .cta-btn, .ghost-btn {
+      padding: 0 var(--space-5); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+    }
+    .cta-btn { background: var(--color-primary); color: var(--color-text-inverse); border-color: transparent; }
+    .cta-btn:hover { background: var(--color-primary-hover); }
+    .ghost-btn { background: transparent; }
+    .ghost-btn:hover, .theme-toggle:hover { background: var(--color-surface-2); }
+    .hero { padding: clamp(var(--space-10), 8vw, var(--space-20)) 0 var(--space-12); }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.2fr 0.9fr; gap: var(--space-8); align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-2) var(--space-3); border-radius: var(--radius-full);
+      background: var(--color-primary-soft); color: var(--color-primary); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      margin-bottom: var(--space-4);
+    }
+    h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; }
+    h1 { font-size: var(--text-2xl); max-width: 12ch; margin-bottom: var(--space-4); }
+    .lead { max-width: 58ch; color: var(--color-text-muted); margin-bottom: var(--space-6); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-8); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+    .stat-card, .panel, .info-card, .question-block {
+      background: var(--color-surface); border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+      border-radius: var(--radius-xl); box-shadow: var(--shadow-sm);
+    }
+    .stat-card { padding: var(--space-5); }
+    .stat-card strong { display: block; font-size: var(--text-xl); font-family: var(--font-display); }
+    .stat-card span { color: var(--color-text-muted); font-size: var(--text-sm); }
+    .hero-panel { padding: var(--space-6); background: linear-gradient(180deg, var(--color-surface), var(--color-surface-2)); }
+    .hero-panel h2 { font-size: var(--text-xl); margin-bottom: var(--space-4); }
+    .hero-panel ul { list-style: none; display: grid; gap: var(--space-4); }
+    .hero-panel li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; }
+    .icon-dot {
+      width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--color-primary-soft); color: var(--color-primary); margin-top: 2px;
+    }
+    section { padding: var(--space-12) 0; }
+    .section-head { display: flex; justify-content: space-between; gap: var(--space-4); align-items: end; margin-bottom: var(--space-8); }
+    .section-head p { color: var(--color-text-muted); max-width: 58ch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+    .info-card { padding: var(--space-6); }
+    .info-card h3 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+    .info-card p, .info-card li { color: var(--color-text-muted); }
+    .info-card ul { padding-left: 1.1rem; }
+    .feedback-wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--space-6); }
+    .panel { padding: var(--space-6); }
+    .panel h3 { font-size: var(--text-xl); margin-bottom: var(--space-3); }
+    .panel p { color: var(--color-text-muted); }
+    .quality-list { list-style: none; display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+    .quality-list li {
+      padding: var(--space-4); border-radius: var(--radius-lg);
+      background: color-mix(in srgb, var(--color-surface-2) 80%, transparent);
+      border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+    }
+    form { display: grid; gap: var(--space-5); }
+    .question-block { padding: var(--space-5); }
+    .question-block legend, .question-block label.title { font-weight: 700; margin-bottom: var(--space-3); display: block; }
+    .field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+    .field { display: grid; gap: var(--space-2); }
+    input, select, textarea {
+      width: 100%; min-height: 48px; padding: 0.9rem 1rem;
+      border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-bg);
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--color-primary); outline-offset: 3px;
+    }
+    .rating-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .rating-row input { position: absolute; opacity: 0; pointer-events: none; }
+    .rating-row label {
+      min-width: 44px; min-height: 44px; display: grid; place-items: center; padding: 0 var(--space-3);
+      border-radius: var(--radius-full); border: 1px solid var(--color-border); background: var(--color-surface-2); cursor: pointer;
+    }
+    .rating-row input:checked + label {
+      background: var(--color-primary); color: var(--color-text-inverse); border-color: transparent;
+    }
+    .checkboxes { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+    .check {
+      display: flex; gap: var(--space-3); align-items: start; padding: var(--space-3);
+      border-radius: var(--radius-md); background: var(--color-surface-2);
+    }
+    .check input { width: 18px; min-height: 18px; margin-top: 0.2rem; }
+    .submit-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+    .note { color: var(--color-text-muted); font-size: var(--text-sm); }
+    .impact {
+      display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6);
+      align-items: stretch;
+    }
+    .impact-card {
+      padding: var(--space-6); border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, var(--color-surface), color-mix(in srgb, var(--color-primary-soft) 35%, var(--color-surface)));
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+    }
+    .impact-card ol { padding-left: 1.1rem; color: var(--color-text-muted); display: grid; gap: var(--space-3); }
+    footer {
+      padding: var(--space-8) 0 var(--space-10);
+      border-top: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+      color: var(--color-text-muted);
+    }
+    .footer-row { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+    .success-message {
+      display: none; margin-top: var(--space-4); padding: var(--space-4);
+      background: color-mix(in srgb, var(--color-success) 15%, var(--color-surface));
+      border: 1px solid color-mix(in srgb, var(--color-success) 30%, transparent);
+      border-radius: var(--radius-lg); color: var(--color-text);
+    }
+    .success-message.show { display: block; }
+    @media (max-width: 980px) {
+      .hero-grid, .feedback-wrap, .impact, .grid-3 { grid-template-columns: 1fr; }
+      .stats, .field-grid, .checkboxes { grid-template-columns: 1fr 1fr; }
+      .section-head { flex-direction: column; align-items: start; }
+    }
+    @media (max-width: 680px) {
+      nav { display: none; }
+      .header-row { align-items: start; flex-wrap: wrap; }
+      .stats, .field-grid, .checkboxes { grid-template-columns: 1fr; }
+      .hero { padding-top: var(--space-8); }
+      .submit-row { align-items: start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#top" aria-label="SDG 3 Care Voice home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20s-6.5-4.35-8.5-8.12C1.87 8.83 3.66 5 7.28 5c1.92 0 3.18 1.08 4.02 2.35C12.13 6.08 13.39 5 15.31 5c3.63 0 5.41 3.83 3.78 6.88C18.5 15.65 12 20 12 20Z"></path>
+          </svg>
+        </span>
+        <span>SDG 3 Care Voice<small>Hospital patient feedback platform</small></span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#feedback">Feedback form</a></li>
+          <li><a href="#sdg3">SDG 3</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color mode">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <a class="cta-btn" href="#feedback">Share feedback</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">WHO SDG 3 aligned</span>
+          <h1>Patient feedback that helps hospitals improve care quality.</h1>
+          <p class="lead">This website collects patient experience feedback on communication, safety, comfort, waiting time, cleanliness, and overall care so hospitals can strengthen patient-centered services and support better health and well-being outcomes.</p>
+          <div class="hero-actions">
+            <a class="cta-btn" href="#feedback">Start survey</a>
+            <a class="ghost-btn" href="#sdg3">See SDG 3 focus</a>
+          </div>
+          <div class="stats" aria-label="Key benefits">
+            <article class="stat-card">
+              <strong>6</strong>
+              <span>Core experience areas measured</span>
+            </article>
+            <article class="stat-card">
+              <strong>1–5</strong>
+              <span>Simple rating scale for patients</span>
+            </article>
+            <article class="stat-card">
+              <strong>100%</strong>
+              <span>Option for confidential comments</span>
+            </article>
+          </div>
+        </div>
+        <aside class="panel hero-panel" aria-label="Quality of care pillars">
+          <h2>What this form listens for</h2>
+          <ul>
+            <li>
+              <span class="icon-dot" aria-hidden="true">✓</span>
+              <div><strong>Respectful treatment</strong><p>Patients can rate how respectfully staff listened, explained care, and responded to concerns.</p></div>
+            </li>
+            <li>
+              <span class="icon-dot" aria-hidden="true">↺</span>
+              <div><strong>Service improvement</strong><p>Hospitals can identify patterns in wait time, communication, and facility conditions.</p></div>
+            </li>
+            <li>
+              <span class="icon-dot" aria-hidden="true">♥</span>
+              <div><strong>Health-centered outcomes</strong><p>Patient voice supports safer, more inclusive, and more responsive healthcare delivery.</p></div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Patient-centered design</span>
+            <h2>Built for hospitals, clinics, and care teams</h2>
+          </div>
+          <p>The survey structure is meant to be easy for patients to complete after an appointment, emergency visit, procedure, or inpatient stay.</p>
+        </div>
+        <div class="grid-3">
+          <article class="info-card">
+            <h3>Clear questions</h3>
+            <p>Patients answer short questions using simple scales and plain language, which helps improve completion rates and makes feedback easier to review.</p>
+          </article>
+          <article class="info-card">
+            <h3>Useful categories</h3>
+            <p>Feedback is grouped into communication, cleanliness, waiting time, staff behavior, and overall satisfaction so hospital teams can act on the results quickly.</p>
+          </article>
+          <article class="info-card">
+            <h3>Safe sharing</h3>
+            <p>Patients can keep comments private, report concerns, and add suggestions that support service quality and patient trust.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="feedback">
+      <div class="container feedback-wrap">
+        <article class="panel">
+          <span class="eyebrow">Feedback framework</span>
+          <h3>Why patient voice matters</h3>
+          <p>Good healthcare is not only about treatment. It is also about respect, communication, comfort, and access to quality services across the full care journey.</p>
+          <ul class="quality-list">
+            <li><strong>Communication:</strong> Did the doctor or nurse explain the condition, treatment, and next steps clearly?</li>
+            <li><strong>Safety and dignity:</strong> Did the patient feel protected, informed, and treated with respect?</li>
+            <li><strong>Service environment:</strong> Were waiting areas, wards, and washrooms clean and comfortable?</li>
+            <li><strong>Access:</strong> Was the waiting time reasonable and was support available when needed?</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <span class="eyebrow">Patient survey</span>
+          <h3>Hospital feedback form</h3>
+          <form id="feedbackForm">
+            <div class="field-grid">
+              <div class="field">
+                <label for="patientName">Patient name (optional)</label>
+                <input id="patientName" name="patientName" type="text" placeholder="Enter your name" />
+              </div>
+              <div class="field">
+                <label for="visitType">Visit type</label>
+                <select id="visitType" name="visitType" required>
+                  <option value="">Select one</option>
+                  <option>Outpatient</option>
+                  <option>Inpatient</option>
+                  <option>Emergency</option>
+                  <option>Telehealth</option>
+                  <option>Laboratory / Diagnostics</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="question-block">
+              <legend>1. How would you rate your overall experience?</legend>
+              <div class="rating-row" role="radiogroup" aria-label="Overall experience rating">
+                <input id="rate1" type="radio" name="overall" value="1" required><label for="rate1">1</label>
+                <input id="rate2" type="radio" name="overall" value="2"><label for="rate2">2</label>
+                <input id="rate3" type="radio" name="overall" value="3"><label for="rate3">3</label>
+                <input id="rate4" type="radio" name="overall" value="4"><label for="rate4">4</label>
+                <input id="rate5" type="radio" name="overall" value="5"><label for="rate5">5</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="question-block">
+              <legend>2. Which areas need the most attention?</legend>
+              <div class="checkboxes">
+                <label class="check"><input type="checkbox" name="focusArea" value="Waiting time"> <span>Waiting time</span></label>
+                <label class="check"><input type="checkbox" name="focusArea" value="Communication"> <span>Communication</span></label>
+                <label class="check"><input type="checkbox" name="focusArea" value="Cleanliness"> <span>Cleanliness</span></label>
+                <label class="check"><input type="checkbox" name="focusArea" value="Staff behavior"> <span>Staff behavior</span></label>
+                <label class="check"><input type="checkbox" name="focusArea" value="Pain management"> <span>Pain management</span></label>
+                <label class="check"><input type="checkbox" name="focusArea" value="Discharge information"> <span>Discharge information</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="recommendation">Would you recommend this hospital?</label>
+                <select id="recommendation" name="recommendation" required>
+                  <option value="">Choose one</option>
+                  <option>Yes</option>
+                  <option>No</option>
+                  <option>Not sure</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="contactBack">Can the hospital contact you?</label>
+                <select id="contactBack" name="contactBack">
+                  <option>No, keep this anonymous</option>
+                  <option>Yes, by phone</option>
+                  <option>Yes, by email</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="title" for="comments">3. Tell us more about your experience</label>
+              <textarea id="comments" name="comments" placeholder="Share what went well, what should improve, and any message for the care team."></textarea>
+            </div>
+
+            <div class="submit-row">
+              <p class="note">Your feedback helps improve patient-centered care and service quality.</p>
+              <button class="cta-btn" type="submit">Submit feedback</button>
+            </div>
+            <div id="successMessage" class="success-message" role="status" aria-live="polite">
+              Thank you. Your feedback has been recorded for quality improvement review.
+            </div>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <section id="sdg3">
+      <div class="container impact">
+        <article class="impact-card">
+          <span class="eyebrow">SDG 3 focus</span>
+          <h2>How the website connects to WHO SDG 3</h2>
+          <p>SDG 3 promotes healthy lives and well-being for all ages. A patient feedback website supports that goal by helping hospitals improve access, quality, responsiveness, and trust in health services.</p>
+        </article>
+        <article class="impact-card">
+          <h2>How hospitals can use the results</h2>
+          <ol>
+            <li>Review repeated complaints and compliments by department.</li>
+            <li>Track service quality issues such as waiting time, cleanliness, and communication.</li>
+            <li>Plan staff training and patient safety improvement actions.</li>
+            <li>Report quality progress as part of a broader health and well-being strategy.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-row">
+      <p><strong>SDG 3 Care Voice</strong><br>Supporting respectful, responsive, and safer hospital care.</p>
+      <p>Email: qualitycare@hospital.org<br>Phone: +00 123 456 789</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const button = document.querySelector('[data-theme-toggle]');
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      const renderIcon = () => {
+        button.innerHTML = theme === 'dark'
+          ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+          : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+        button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      };
+      renderIcon();
+      button.addEventListener('click', function () {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        renderIcon();
+      });
+
+      const form = document.getElementById('feedbackForm');
+      const success = document.getElementById('successMessage');
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        success.classList.add('show');
+        form.reset();
+        success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    })();
+  </script>
+</body>
+</html>
